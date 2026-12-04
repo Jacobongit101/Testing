@@ -34,18 +34,24 @@ CREATE INDEX idx_breakfast_review_id ON Breakfast(review_id);
 INSERT INTO Food_Label
 VALUES (1, 200),
        (2, 300),
-       (3,99999999);
+       (3,99999999),
+       (4,20);
 
 INSERT INTO Reviews
 VALUES (1, "John Smith","3/5, one was soggy"),
 (2, "Frederick Douglass","This is good, 4/5"),
-(3,"Charles Price","10/10, Amazingly Golden");
+(3,"Charles Price","10/10, Amazingly Golden"),
+(4,"Roshan Noufal Arayilakath", "2/100, Very Doughy");
 -- 2. Insert into the child table (Breakfast) SECOND, using single quotes
 INSERT INTO Breakfast
 VALUES (1, 'pancake', 22.99, 1 , 1),
        (2, 'waffle', 19.99, 2 , 2),
-       (3,'Gold-Plated Donut',999.99,3 , 3);
+       (3,'Gold-Plated Donut',999.99,3 , 3),
+       (4,'Simple Toast',2.99,4,4);
 
 SELECT * FROM Breakfast;
 SELECT * FROM Food_Label;
 SELECT * FROM Reviews;
+SELECT food_id, price FROM Breakfast
+ORDER BY price DESC;
+SELECT COUNT(*) FROM Breakfast;
